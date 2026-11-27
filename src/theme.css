@@ -1,0 +1,85 @@
+/* The token contract, and the whole of this site's art direction: :root holds
+   the values, @theme inline turns them into utilities. One colour scheme,
+   deliberately — a design is light or it is dark. */
+:root {
+  --background: oklch(0.982 0.012 91);
+  --foreground: oklch(0.19 0.025 265);
+  --card: oklch(0.94 0.025 88);
+  --card-foreground: oklch(0.19 0.025 265);
+  --popover: oklch(0.995 0.008 91);
+  --popover-foreground: oklch(0.19 0.025 265);
+  --primary: oklch(0.53 0.17 34);
+  --primary-foreground: oklch(0.99 0.01 91);
+  --secondary: oklch(0.88 0.055 83);
+  --secondary-foreground: oklch(0.19 0.025 265);
+  --muted: oklch(0.925 0.022 88);
+  --muted-foreground: oklch(0.36 0.03 265);
+  --accent: oklch(0.53 0.17 34);
+  --accent-foreground: oklch(0.99 0.01 91);
+  --destructive: oklch(0.49 0.17 25);
+  --border: oklch(0.82 0.035 84);
+  --input: oklch(0.82 0.035 84);
+  --ring: oklch(0.53 0.17 34);
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius: 0.375rem;
+  /* A pill radius is for controls. Panels take the same corner up to a bound,
+     so a reference that says 999px does not make every card a lozenge. */
+  --radius-panel: min(var(--radius), 1.25rem);
+  --shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 9%, transparent), 0 12px 32px color-mix(in oklch, var(--foreground) 10%, transparent);
+
+  --hero-size: clamp(3.25rem, 8vw, 7.25rem);
+  --hero-mobile: clamp(2.75rem, 12vw, 4.5rem);
+  --heading-tracking: -0.02em;
+  --heading-line: 1.08;
+  --heading-weight: 600;
+  --body-size: 1rem;
+  --body-line: 1.65;
+
+  --content-width: 1320px;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-space: clamp(4rem, 8vw, 7.5rem);
+  --layout-gap: clamp(1.25rem, 3vw, 2.75rem);
+  --motion-fast: 200ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-label: var(--font-label);
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  /* shadcn's own mapping: rounded-md is the control, rounded-xl the panel. */
+  --radius-sm: max(0px, calc(var(--radius-panel) - 4px));
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius-panel);
+  --radius-xl: calc(var(--radius-panel) + 4px);
+
+  --shadow-raised: var(--shadow);
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section-space);
+  --spacing-layout: var(--layout-gap);
+  --container-content: var(--content-width);
+}
